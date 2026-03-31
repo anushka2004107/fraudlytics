@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: fraud-saas-backend
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: MONGO_DB_NAME
+        value: fraud_saas
+      - key: MODEL_PATH
+        value: models/fraud_detector.joblib
+      - key: ACCESS_TOKEN_EXPIRY_MINUTES
+        value: 120
+      - key: JWT_ALGORITHM
+        value: HS256
